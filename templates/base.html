@@ -1,111 +1,164 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}Corporate Law Academy{% endblock %}</title>
 
     <meta name="description"
+
         content="{% block meta_description %}Corporate Law Academy — Legal education, professional development, and corporate practice at Bocconi University.{% endblock %}">
 
-    <!-- OpenGraph -->
+<!-- OpenGraph -->
+
     <meta property="og:title" content="{% block og_title %}Corporate Law Academy{% endblock %}">
+
     <meta property="og:description"
+
         content="{% block og_description %}Corporate Law Academy — Legal education, professional development, and corporate practice at Bocconi University.{% endblock %}">
+
     <meta property="og:image"
+
         content="{% block og_image %}{{ url_for('static', filename='images/og-default.jpg', _external=True) }}{% endblock %}">
+
     <meta property="og:type" content="website">
+
     <meta property="og:site_name" content="Corporate Law Academy">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <script src="{{ url_for('static', filename='js/navigation.js') }}" defer></script>
+
     <script src="{{ url_for('static', filename='js/motion.js') }}" defer></script>
+
     <script>
+
         !function (t, e) { var o, n, p, r; e.__SV || (window.posthog && window.posthog.__loaded) || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } p || ((p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", p.onerror = function () { p = null }, (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r)); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "Sn Cn init Hn Un Gn Yi zn Kn qn capture Vn kn calculateEventProperties es register register_once register_for_session unregister unregister_for_session os Bn ss getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync ls identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset us shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty rs Xn createPersonProfile setInternalOrTestUser ns $n vs opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Jn debug tr At getPageViewId captureTraceFeedback captureTraceMetric Ln".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+
         posthog.init('phc_z5iJ5T9DcJog585GYdtDZhrbwXZxNY7UjhaWZY8xsa8i', {
+
             api_host: 'https://eu.i.posthog.com',
+
             defaults: '2026-05-30',
+
             person_profiles: 'identified_only',
+
             opt_out_capturing_by_default: true,
+
         })
+
     </script>
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<!-- NAVBAR -->
 
-    <header class="navbar">
-        <div class="nav-inner">
+    <header class="navbar cla-navigation" data-cla-navigation>
+    <div class="nav-inner">
+        <a href="{{ url_for('home') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/Logo Bianco.png') }}"
+                 alt="Corporate Law Academy" class="nav-logo-img">
+        </a>
 
-            <a href="{{ url_for('home') }}" class="logo">
-                <img src="{{ url_for('static', filename='images/Logo Bianco.png') }}" alt="Corporate Law Academy"
-                    class="nav-logo-img">
-            </a>
+        <button class="cla-menu-toggle" type="button"
+                aria-controls="cla-primary-navigation"
+                aria-expanded="false" aria-label="Open navigation">
+            <span class="cla-menu-toggle__icon" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+            <span class="cla-menu-toggle__label">Menu</span>
+        </button>
 
-            <nav class="nav-links">
-                <a href="{{ url_for('home') }}">Home</a>
-                <a href="{{ url_for('about') }}">About</a>
-                <a href="{{ url_for('people') }}">People</a>
+        <nav class="nav-links" id="cla-primary-navigation" aria-label="Primary navigation">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('people') }}">People</a>
 
-                <div class="nav-dropdown">
-                    <a href="{{ url_for('our_work') }}">Our Work</a>
-                    <div class="dropdown-menu">
-                        <a href="{{ url_for('our_work') }}">Overview</a>
-                        <a href="{{ url_for('articles') }}">Articles</a>
-                        <a href="{{ url_for('events') }}">Events</a>
-                        <a href="{{ url_for('podcast') }}">Podcast</a>
-                    </div>
-                </div>
-
-                <a href="{{ url_for('journal') }}">Journal</a>
-                <a href="{{ url_for('alumni') }}">Community</a>
-                <a href="{{ url_for('contact') }}">Contact</a>
-                <a href="{{ url_for('reserved_area') }}" class="nav-reserved">
-                    Reserved Area
-                </a>
-
-                <a href="{{ url_for('search') }}" class="nav-search" aria-label="Search">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <div class="nav-dropdown">
+                <a href="{{ url_for('our_work') }}">Our Work</a>
+                <button class="cla-submenu-toggle" type="button"
+                        aria-controls="cla-work-links" aria-expanded="false"
+                        aria-label="Open Our Work links">
+                    <svg width="18" height="18" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.5"
+                         aria-hidden="true" focusable="false">
+                        <path d="m6 9 6 6 6-6"></path>
                     </svg>
-                </a>
-            </nav>
+                </button>
+                <div class="dropdown-menu" id="cla-work-links">
+                    <a href="{{ url_for('our_work') }}">Overview</a>
+                    <a href="{{ url_for('articles') }}">Articles</a>
+                    <a href="{{ url_for('events') }}">Events</a>
+                    <a href="{{ url_for('moot_court') }}">Moot Court</a>
+                    <a href="{{ url_for('podcast') }}">Podcast</a>
+                </div>
+            </div>
 
-        </div>
-    </header>
+            <a href="{{ url_for('journal') }}">Journal</a>
+            <a href="{{ url_for('alumni') }}">Community</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('reserved_area') }}" class="nav-reserved">Reserved Area</a>
+            <a href="{{ url_for('search') }}" class="nav-search" aria-label="Search">
+                <svg width="22" height="22" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </a>
+        </nav>
+    </div>
+</header>
 
-    <!-- PAGE CONTENT -->
+<!-- PAGE CONTENT -->
 
     <main>
 
         {% block content %}
+
         {% endblock %}
 
     </main>
 
-    <!-- FOOTER -->
+<!-- FOOTER -->
 
     <footer class="footer">
 
         <div class="footer-inner">
 
             <div>
+
                 <h3>Corporate Law Academy</h3>
+
                 <p>
+
                     Legal education, professional development,
+
                     and corporate practice.
+
                 </p>
+
             </div>
 
             <div>
+
                 © 2026 Corporate Law Academy - All rights reserved ©
+
                 Built by Simone Colavecchia
+
             </div>
 
         </div>
@@ -113,76 +166,126 @@
     </footer>
 
     <div class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title"
+
         aria-describedby="cookie-text" hidden>
+
         <div>
+
             <p class="cookie-banner-label">Privacy</p>
+
             <h2 id="cookie-title">Your privacy matters.</h2>
+
             <p id="cookie-text">
+
                 We use optional analytics cookies to understand how visitors use
+
                 this website. You can accept or reject them without affecting access.
+
                 Read our <a href="{{ url_for('privacy') }}">Privacy Notice</a>.
+
             </p>
+
         </div>
 
         <div class="cookie-banner-actions">
+
             <button class="btn btn-secondary" id="cookie-reject" type="button">
+
                 Reject analytics
+
             </button>
+
             <button class="btn btn-primary" id="cookie-accept" type="button">
+
                 Accept analytics
+
             </button>
+
         </div>
+
     </div>
 
     <script>
-            (function () {
-                const banner = document.getElementById('cookie-banner');
-                const choice = localStorage.getItem('cla_analytics_consent');
 
-                function setChoice(value) {
+            (function () {
+
+const banner = document.getElementById('cookie-banner');
+
+const choice = localStorage.getItem('cla_analytics_consent');
+
+function setChoice(value) {
+
                     localStorage.setItem('cla_analytics_consent', value);
+
                     banner.hidden = true;
 
                     if (value === 'accepted') {
+
                         posthog.opt_in_capturing();
+
                         posthog.capture('$pageview');
+
                     } else {
+
                         posthog.opt_out_capturing();
+
                     }
+
                 }
 
                 if (choice === 'accepted') {
+
                     posthog.opt_in_capturing();
+
                 } else if (choice === 'rejected') {
+
                     posthog.opt_out_capturing();
+
                 } else {
+
                     banner.hidden = false;
+
                 }
 
                 document.getElementById('cookie-accept').addEventListener('click', () => setChoice('accepted'));
+
                 document.getElementById('cookie-reject').addEventListener('click', () => setChoice('rejected'));
+
             })();
+
     </script>
-</body>
+
 <script>
+
     document.addEventListener("DOMContentLoaded", function () {
-        const video = document.getElementById("home-hero-video");
+
+const video = document.getElementById("home-hero-video");
 
         if (!video) {
+
             return;
+
         }
 
         video.muted = true;
+
         video.defaultMuted = true;
 
-        const playAttempt = video.play();
+const playAttempt = video.play();
 
         if (playAttempt !== undefined) {
+
             playAttempt.catch(function () {
+
                 document.body.classList.add("hero-video-paused");
+
             });
+
         }
+
     });
+
 </script>
 
+</body>
 </html>

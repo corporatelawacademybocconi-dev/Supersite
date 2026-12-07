@@ -1,0 +1,669 @@
+/* Load AFTER style.css and navbar.css. Existing wide desktop styles remain. */
+.cla-menu-toggle,
+.cla-submenu-toggle {
+    display: none;
+}
+
+/* Touch navigation on phones and narrower tablets. */
+@media (max-width: 1280px) {
+    .navbar.cla-navigation .nav-inner {
+        width: 100%;
+        max-width: 1500px;
+        min-height: 76px;
+        padding: 14px 20px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        transition: none;
+    }
+
+    .navbar.cla-navigation .logo {
+        max-width: calc(100% - 104px);
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .navbar.cla-navigation .nav-logo-img {
+        width: auto;
+        max-width: 100%;
+        height: 44px;
+        object-fit: contain;
+    }
+
+    .cla-navigation.is-enhanced .cla-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 92px;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--taupe);
+        border-radius: 0;
+        background: transparent;
+        color: var(--stone);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .cla-menu-toggle__icon {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 18px;
+    }
+
+    .cla-menu-toggle__icon span {
+        display: block;
+        width: 18px;
+        height: 1px;
+        background: currentColor;
+        transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .cla-menu-toggle[aria-expanded="true"] .cla-menu-toggle__icon span:first-child {
+        transform: translateY(5px) rotate(45deg);
+    }
+
+    .cla-menu-toggle[aria-expanded="true"] .cla-menu-toggle__icon span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .cla-menu-toggle[aria-expanded="true"] .cla-menu-toggle__icon span:last-child {
+        transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .navbar.cla-navigation .nav-links {
+        display: flex;
+        position: static;
+        flex: 0 0 100%;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        width: 100%;
+        min-width: 0;
+        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
+        margin: 0;
+        padding: 12px 0 0;
+        border-top: 1px solid var(--border);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        font-size: 14px;
+    }
+
+    .navbar.cla-navigation.is-enhanced:not(.is-menu-open) .nav-links {
+        display: none;
+    }
+
+    .navbar.cla-navigation .nav-links > a,
+    .navbar.cla-navigation .nav-dropdown > a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 12px 8px;
+        white-space: normal;
+    }
+
+    .navbar.cla-navigation .nav-links a::before,
+    .navbar.cla-navigation .nav-dropdown > a::after {
+        display: none;
+    }
+
+    .navbar.cla-navigation .nav-dropdown {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px;
+        align-items: center;
+        width: 100%;
+    }
+
+    .cla-navigation.is-enhanced .cla-submenu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+        color: var(--stone);
+        cursor: pointer;
+    }
+
+    .cla-submenu-toggle svg {
+        transition: transform 180ms ease;
+    }
+
+    .cla-submenu-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+
+    .navbar.cla-navigation .dropdown-menu {
+        grid-column: 1 / -1;
+        position: static;
+        display: block;
+        width: 100%;
+        min-width: 0;
+        margin: 4px 0 12px;
+        padding: 0 0 0 16px;
+        border: 0;
+        border-left: 1px solid var(--border);
+        background: transparent;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: none;
+    }
+
+    .navbar.cla-navigation.is-enhanced .nav-dropdown:not(.is-submenu-open) > .dropdown-menu {
+        display: none;
+    }
+
+    .navbar.cla-navigation .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        margin: 0;
+        padding: 10px 8px;
+    }
+
+    .navbar.cla-navigation .nav-reserved {
+        justify-content: center;
+        margin-top: 12px;
+        padding: 14px 18px;
+        border: 1px solid var(--taupe);
+    }
+
+    .navbar.cla-navigation .nav-search {
+        gap: 12px;
+        margin-top: 8px;
+    }
+
+    .navbar.cla-navigation .nav-search::after {
+        content: "Search";
+    }
+
+    .cla-navigation :is(a, button):focus-visible {
+        outline: 2px solid var(--stone);
+        outline-offset: -2px;
+    }
+}
+
+/* Public page layouts on smaller tablets and phones. */
+@media (max-width: 800px) {
+    .container {
+        width: calc(100% - 40px);
+        max-width: 1120px;
+    }
+
+    .section {
+        padding: 56px 0;
+    }
+
+    .section-header {
+        margin-bottom: 28px;
+    }
+
+    .section-title {
+        font-size: clamp(28px, 6.5vw, 40px);
+        line-height: 1.08;
+    }
+
+    .section-text {
+        margin-top: 16px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .page-hero {
+        padding: 64px 20px 48px;
+    }
+
+    .page-hero .page-hero-title {
+        max-width: 100%;
+        font-size: clamp(36px, 9vw, 64px);
+        line-height: 1.02;
+        overflow-wrap: anywhere;
+    }
+
+    .page-hero .page-hero-text {
+        margin-top: 24px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .page-hero-label,
+    .hero-eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+    }
+
+    .hero {
+        display: block;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .hero .hero-content {
+        width: calc(100% - 40px);
+        max-width: none;
+        margin-inline: auto;
+        padding: 64px 0 40px;
+    }
+
+    .hero h1,
+    .hero .hero-title {
+        max-width: 100%;
+        font-size: clamp(44px, 11vw, 72px);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+    }
+
+    .hero .hero-subtitle {
+        margin-top: 24px;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .hero-actions,
+    .button-row,
+    .episode-actions {
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .btn,
+    .button--journal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        max-width: 100%;
+        padding: 12px 16px;
+        font-size: 12px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .tag-pill {
+        min-height: 44px;
+        padding: 10px 14px;
+    }
+
+    .hero .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        max-width: none;
+        margin-top: 36px;
+        padding-top: 24px;
+    }
+
+    .hero .stat-item {
+        min-width: 0;
+        padding: 0 12px;
+        border-right: 0;
+    }
+
+    .hero .stat-item:nth-child(odd) {
+        padding-left: 0;
+        border-right: 1px solid var(--border);
+    }
+
+    .hero .stat-number {
+        font-size: 26px;
+    }
+
+    .hero .stat-label {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        overflow-wrap: anywhere;
+    }
+
+    .grid-2,
+    .grid-3,
+    .split-layout,
+    .article-grid,
+    .article-stats,
+    .leadership-grid,
+    .past-presidents-grid,
+    .journal-edition__hero-grid,
+    .journal-edition__about-grid,
+    .journal-editors__grid,
+    .podcast-feature-grid,
+    .podcast-archive-grid,
+    .moot-method-grid,
+    .moot-competition {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(.grid, .split-layout, .article-grid, .podcast-feature-grid,
+        .journal-edition__hero-grid, .moot-competition) > * {
+        min-width: 0;
+    }
+
+    .split-layout,
+    .journal-edition__hero-grid,
+    .journal-edition__about-grid,
+    .journal-editors__grid {
+        gap: 28px;
+    }
+
+    .card,
+    .team-card,
+    .episode-card,
+    .event-card {
+        min-height: 0;
+        padding: 24px;
+    }
+
+    .team-photo {
+        width: 100%;
+        height: auto;
+        max-height: 420px;
+        object-fit: cover;
+    }
+
+    .event-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .event-date {
+        padding: 0 0 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .event-content h3,
+    .episode-card h3,
+    .card h3 {
+        font-size: 26px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .event-detail-placeholder {
+        min-height: 320px;
+    }
+
+    .article-header {
+        padding: 48px 0 32px;
+    }
+
+    .article-header-inner {
+        width: calc(100% - 40px);
+    }
+
+    .article-detail {
+        padding: 40px 0 64px;
+    }
+
+    .article-detail .rich-text {
+        width: 100%;
+        font-size: 17px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+    }
+
+    .rich-text pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .rich-text table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .podcast-feature-art {
+        width: min(100%, 360px);
+        margin-inline: auto;
+    }
+
+    .podcast-feature-title {
+        font-size: clamp(30px, 7vw, 44px);
+    }
+
+    .podcast-episode-cover {
+        width: 96px;
+    }
+
+    #cla-network-map {
+        width: 100%;
+        height: 360px;
+    }
+
+    .network-locations ul {
+        columns: 1;
+    }
+
+    .partner-universities {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .networking-image-section {
+        overflow: hidden;
+    }
+
+    .networking-image-section img {
+        height: 240px;
+    }
+
+    .scroll-zoom {
+        transform: none;
+    }
+
+    .journal-home__masthead {
+        padding: 56px 0 32px;
+    }
+
+    .journal-home__masthead h1 {
+        font-size: clamp(52px, 13vw, 80px);
+    }
+
+    .journal-home__edition-title,
+    .journal-edition__introduction h1 {
+        font-size: clamp(36px, 10vw, 64px);
+        line-height: 1.05;
+        overflow-wrap: anywhere;
+    }
+
+    .journal-edition__hero,
+    .journal-edition__about,
+    .journal-contents,
+    .journal-editors {
+        padding: 48px 0;
+    }
+
+    .journal-edition__cover {
+        max-width: 260px;
+        margin-inline: auto;
+    }
+
+    .journal-edition__cover-inner {
+        padding: 24px;
+    }
+
+    .journal-edition__cover-title strong {
+        font-size: 56px;
+    }
+
+    .journal-edition__description {
+        margin-top: 24px;
+        font-size: 18px;
+    }
+
+    .journal-edition__actions {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .button--journal {
+        min-width: 0;
+    }
+
+    .journal-contents__header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .journal-contents__item {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .journal-contents__article {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .journal-contents__read,
+    .journal-contents__page {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .journal-contents__read {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .journal-editors__list li {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .journal-editors__list small {
+        text-align: left;
+    }
+
+    .moot-competition {
+        padding: 24px;
+        gap: 24px;
+    }
+
+    .moot-competition-art img {
+        height: 220px;
+    }
+
+    .moot-method-grid {
+        gap: 28px;
+    }
+
+    .moot-method-number {
+        margin-bottom: 20px;
+    }
+
+    .people-pagination {
+        gap: 6px;
+        margin-top: 28px;
+    }
+
+    .article-pagination-pages {
+        flex-wrap: wrap;
+    }
+
+    .event-pagination {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .event-pagination-status {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        text-align: center;
+    }
+
+    input,
+    textarea,
+    select {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    .footer {
+        padding: 48px 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .cookie-banner {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .cookie-banner h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-actions,
+    .page-hero .button-row,
+    .episode-actions,
+    .podcast-episode .button-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn,
+    .page-hero .button-row .btn,
+    .episode-actions .btn,
+    .podcast-episode .button-row .btn,
+    .journal-edition__actions .button--journal {
+        width: 100%;
+    }
+
+    .journal-edition__metadata {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .journal-edition__metadata > div,
+    .journal-edition__metadata > div:first-child,
+    .journal-edition__metadata > div:last-child {
+        grid-column: auto;
+        margin: 0;
+        padding: 12px 0;
+        border: 0;
+        border-bottom: 1px solid rgba(28, 28, 30, 0.16);
+    }
+
+    .journal-edition__metadata > div:last-child {
+        border-bottom: 0;
+    }
+
+    .cookie-banner-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cla-menu-toggle__icon span,
+    .cla-submenu-toggle svg {
+        transition: none;
+    }
+}
