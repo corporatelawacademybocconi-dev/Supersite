@@ -1,70 +1,132 @@
 {% extends "base.html" %}
 
-{% block title %}Podcast{% endblock %}
+{% block title %}Podcast | Corporate Law Academy{% endblock %}
+
+{% block meta_description %}
+Conversations on corporate law, legal careers, markets and innovation
+with students, alumni, practitioners and academics.
+{% endblock %}
 
 {% block content %}
 
-<section class="page-hero">
+<section class="page-hero podcast-hero">
     <div class="page-hero-inner">
-        <p class="page-hero-label">Podcast</p>
-        <h1 class="page-hero-title">Conversations on law, business and careers.</h1>
+        <p class="page-hero-label">The CLA Podcast</p>
+
+        <h1 class="page-hero-title">
+            Conversations on law, business and careers.
+        </h1>
+
         <p class="page-hero-text">
-            Episodes featuring students, alumni, practitioners and academics
-            discussing corporate law, legal careers, markets and innovation.
+            Perspectives from students, alumni, practitioners and academics
+            on corporate law, the legal profession and the forces shaping business.
         </p>
-    </div>
-</section>
 
-{% if episodes %}
+        {% if latest %}
+        <div class="button-row">
+            <a href="{{ url_for('episode_detail', slug=latest.slug) }}" class="btn btn-primary">
+                Explore the latest episode
+            </a>
 
-{% set latest = episodes[0] %}
-<section class="section">
-    <div class="container split-layout">
-        <div>
-            <p class="section-label">Latest Episode</p>
-            <h2 class="section-title">{{ latest.title }}</h2>
-        </div>
-        <div>
-            <p class="section-text">{{ latest.description }}</p>
-
-            {% if latest.spotify_url %}
-            <a href="{{ latest.spotify_url }}" target="_blank" class="btn btn-primary">
-                Listen on Spotify
+            {% if total %}
+            <a href="#podcast-episodes" class="btn btn-secondary">
+                Browse episodes
             </a>
             {% endif %}
         </div>
+        {% endif %}
     </div>
 </section>
 
+{% if latest %}
+
 <section class="section">
-    <div class="container">
-        <div class="section-header">
-            <p class="section-label">Episodes</p>
-            <h2 class="section-title">Latest conversations.</h2>
-        </div>
+    <div
+        class="container podcast-feature-grid{% if not latest.cover_image_url %} podcast-feature-grid--text{% endif %}">
 
-        <div class="episode-list">
-            {% for episode in episodes %}
-            <article class="episode-card">
+        {% if latest.cover_image_url %}
+        <a href="{{ url_for('episode_detail', slug=latest.slug) }}" class="podcast-feature-art"
+            aria-label="Explore {{ latest.title }}">
+            <img src="{{ latest.cover_image_url }}" alt="{{ latest.title }}" decoding="async">
+        </a>
+        {% endif %}
 
-                {% if episode.cover_image_url %}
-                <img src="{{ episode.cover_image_url }}" alt="{{ episode.title }}"
-                    style="width: 100%; border-radius: 8px; margin-bottom: 16px;">
+        <div>
+            <p class="section-label">Latest episode</p>
+
+            {% if latest.date %}
+            <p class="episode-date">
+                <time datetime="{{ latest.date }}">{{ latest.date }}</time>
+            </p>
+            {% endif %}
+
+            <h2 class="section-title podcast-feature-title">
+                {{ latest.title }}
+            </h2>
+
+            {% if latest.description %}
+            <p class="section-text">{{ latest.description }}</p>
+            {% endif %}
+
+            <div class="button-row">
+                {% if latest.spotify_url %}
+                <a href="{{ latest.spotify_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Listen on Spotify
+                </a>
                 {% endif %}
 
+                <a href="{{ url_for('episode_detail', slug=latest.slug) }}" class="btn btn-secondary">
+                    View episode
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if total %}
+<section class="section podcast-archive" id="podcast-episodes">
+    <div class="container">
+        <div class="section-header">
+            <p class="section-label">Episode archive</p>
+            <h2 class="section-title">Previous conversations.</h2>
+        </div>
+
+        <p class="people-count">
+            Showing {{ first_item }}–{{ last_item }}
+            of {{ total }} previous episodes
+        </p>
+
+        <div class="podcast-archive-grid">
+            {% for episode in episodes %}
+            <article class="episode-card podcast-episode">
+
+                {% if episode.cover_image_url %}
+                <img src="{{ episode.cover_image_url }}" alt="{{ episode.title }}" class="podcast-episode-cover"
+                    loading="lazy" decoding="async">
+                {% endif %}
+
+                {% if episode.date %}
                 <p class="episode-date">
-                    Episode {% if episode.date %}· {{ episode.date }}{% endif %}
+                    <time datetime="{{ episode.date }}">
+                        {{ episode.date }}
+                    </time>
                 </p>
+                {% endif %}
 
                 <h3>{{ episode.title }}</h3>
+
+                {% if episode.description %}
                 <p>{{ episode.description }}</p>
-                <div class="episode-actions">
+                {% endif %}
+
+                <div class="button-row">
                     <a href="{{ url_for('episode_detail', slug=episode.slug) }}" class="btn btn-secondary">
                         View episode
                     </a>
 
                     {% if episode.spotify_url %}
-                    <a href="{{ episode.spotify_url }}" class="btn btn-secondary" target="_blank" rel="noopener">
+                    <a href="{{ episode.spotify_url }}" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-secondary">
                         Listen on Spotify
                     </a>
                     {% endif %}
@@ -72,17 +134,45 @@
             </article>
             {% endfor %}
         </div>
+
+        {% if total_pages > 1 %}
+        <nav class="event-pagination" aria-label="Podcast pagination">
+            <div>
+                {% if page > 1 %}
+                <a href="{{ url_for('podcast', page=page - 1, _anchor='podcast-episodes') }}" class="btn btn-secondary"
+                    rel="prev">
+                    Previous
+                </a>
+                {% endif %}
+            </div>
+
+            <p class="event-pagination-status">
+                Page {{ page }} of {{ total_pages }}
+            </p>
+
+            <div>
+                {% if page < total_pages %} <a
+                    href="{{ url_for('podcast', page=page + 1, _anchor='podcast-episodes') }}" class="btn btn-secondary"
+                    rel="next">
+                    Next
+                    </a>
+                    {% endif %}
+            </div>
+        </nav>
+        {% endif %}
     </div>
 </section>
+{% endif %}
 
 {% else %}
 
 <section class="section">
     <div class="container split-layout">
         <div>
-            <p class="section-label">Latest Episode</p>
+            <p class="section-label">The podcast</p>
             <h2 class="section-title">Coming soon.</h2>
         </div>
+
         <div>
             <p class="section-text">
                 Episodes will appear here once published.

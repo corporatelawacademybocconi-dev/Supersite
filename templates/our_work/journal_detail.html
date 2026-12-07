@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% block title %}{{ edition.title }} | Corporate Law Academy Journal{% endblock %}
+
+{% block meta_description %}
+{{ edition.description or "Explore this edition of the Corporate Law Academy Journal." }}
+{% endblock %}
 
 {% block content %}
 
@@ -7,6 +12,9 @@
     <!-- Journal hero -->
     <section class="journal-edition__hero">
         <div class="container journal-edition__hero-grid">
+            <a class="journal-edition__back" href="{{ url_for('journal') }}">
+                ← All editions
+            </a>
 
             <!-- Dynamic journal cover -->
             <div class="journal-edition__cover">
@@ -94,18 +102,23 @@
                 </dl>
                 {% endif %}
 
-                {% if edition.pdf_url %}
+                {% if edition.pdf_url or edition.articles %}
                 <div class="journal-edition__actions">
 
-                    <a class="button button--journal" href="{{ edition.pdf_url }}" target="_blank"
-                        rel="noopener noreferrer">
+                    {% if edition.pdf_url %}
+                    <a class="button--journal" href="{{ edition.pdf_url }}" target="_blank" rel="noopener noreferrer">
                         Read the full journal
                         <span aria-hidden="true">↗</span>
                     </a>
 
-                    <span class="journal-edition__format">
-                        PDF edition
-                    </span>
+                    <span class="journal-edition__format">PDF edition</span>
+                    {% endif %}
+
+                    {% if edition.articles %}
+                    <a class="journal-home__text-link" href="#edition-contents">
+                        Browse the contents ↓
+                    </a>
+                    {% endif %}
 
                 </div>
                 {% endif %}
@@ -117,7 +130,7 @@
 
     <!-- Dynamic table of contents -->
     {% if edition.articles %}
-    <section class="journal-contents">
+    <section class="journal-contents" id="edition-contents">
         <div class="container">
 
             <header class="journal-contents__header">

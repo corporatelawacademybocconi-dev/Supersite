@@ -81,6 +81,9 @@ Explore Corporate Law Academy's alumni community, global network and partner uni
         </div>
 
         {% if alumni %}
+        <p class="people-count">
+            Showing {{ first_item }}–{{ last_item }} of {{ total }} alumni
+        </p>
         <div class="grid grid-3 people-grid">
             {% for person in alumni %}
             <article class="team-card">
@@ -111,6 +114,53 @@ Explore Corporate Law Academy's alumni community, global network and partner uni
             </article>
             {% endfor %}
         </div>
+        {% if total_pages > 1 %}
+        <nav class="people-pagination" aria-label="Alumni pagination">
+            {% if page > 1 %}
+            <a href="{{ url_for('alumni', page=page - 1, _anchor='alumni-directory') }}" rel="prev">
+                Previous
+            </a>
+            {% endif %}
+
+            {% if page > 3 %}
+            <a href="{{ url_for('alumni', page=1, _anchor='alumni-directory') }}" aria-label="Page 1">
+                1
+            </a>
+
+            {% if page > 4 %}
+            <span aria-hidden="true">…</span>
+            {% endif %}
+            {% endif %}
+
+            {% for number in page_numbers %}
+            {% if number == page %}
+            <span class="is-current" aria-current="page">
+                <span class="sr-only">Page </span>{{ number }}
+            </span>
+            {% else %}
+            <a href="{{ url_for('alumni', page=number, _anchor='alumni-directory') }}" aria-label="Page {{ number }}">
+                {{ number }}
+            </a>
+            {% endif %}
+            {% endfor %}
+
+            {% if page < total_pages - 2 %} {% if page < total_pages - 3 %} <span aria-hidden="true">…</span>
+                {% endif %}
+
+                <a href="{{ url_for('alumni', page=total_pages, _anchor='alumni-directory') }}"
+                    aria-label="Page {{ total_pages }}">
+                    {{ total_pages }}
+                </a>
+                {% endif %}
+
+                {% if page < total_pages %} <a href="{{ url_for('alumni', page=page + 1, _anchor='alumni-directory') }}"
+                    rel="next">
+                    Next
+                    </a>
+                    {% endif %}
+        </nav>
+        {% endif %}
+
         {% else %}
         <p class="section-text">
             Alumni profiles will be published soon.

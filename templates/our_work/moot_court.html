@@ -2,145 +2,211 @@
 
 {% block title %}Moot Court | Corporate Law Academy{% endblock %}
 
+{% block meta_description %}
+Explore Corporate Law Academy’s Moot Court programme:
+legal research, written submissions and oral advocacy.
+{% endblock %}
+
 {% block content %}
 
-<section class="page-hero" style="background-image: url('/static/images/moot-court-hero.webp');">
-    <div class="page-hero-inner">
-        <p class="page-hero-label">Moot Court</p>
+<div class="moot-page">
 
-        <h1 class="page-hero-title">
-            Advocacy, argument and legal strategy.
-        </h1>
+    <section class="page-hero moot-hero" style="background-image: url('/static/images/moot-court-hero.webp');">
+        <div class="page-hero-inner">
+            <p class="page-hero-label">Moot Court</p>
 
-        <p class="page-hero-text">
-            Bringing legal reasoning into practice through research,
-            written submissions and oral advocacy.
-        </p>
-    </div>
-</section>
+            <h1 class="page-hero-title">
+                Advocacy, argument and legal strategy.
+            </h1>
 
-<section class="section">
-    <div class="container split-layout">
-        <div>
-            <p class="section-label">The Programme</p>
-
-            <h2 class="section-title">
-                From legal analysis to persuasive argument.
-            </h2>
-        </div>
-
-        <div>
-            <p class="section-text">
-                Corporate Law Academy’s Moot Court programme gives
-                students practical exposure to advocacy through
-                simulated legal proceedings.
+            <p class="page-hero-text">
+                Bringing legal reasoning into practice through research,
+                written submissions and oral advocacy.
             </p>
 
-            <p class="section-text">
-                Participants examine a dispute, develop a legal
-                position and present arguments in writing and orally.
-                The process connects academic knowledge with the
-                demands of representing a party and defending its case.
-            </p>
+            <div class="button-row">
+                <a href="#moot-participation" class="btn btn-primary">
+                    Get involved
+                </a>
+
+                {% if competitions %}
+                <a href="#moot-competitions" class="btn btn-secondary">
+                    Explore competitions
+                </a>
+                {% endif %}
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <p class="section-label">Core Activities</p>
+    <section class="section">
+        <div class="container split-layout">
+            <div>
+                <p class="section-label">The programme</p>
 
-            <h2 class="section-title">
-                Research. Write. Advocate.
-            </h2>
-        </div>
+                <h2 class="section-title">
+                    From legal analysis to persuasive argument.
+                </h2>
+            </div>
 
-        <div class="grid grid-3">
-            <article class="card">
-                <h3>Legal Research</h3>
-                <p>
-                    Analyse the facts, identify the legal issues and
-                    assess the relevant authorities. Develop a case
-                    theory that accounts for both the strengths and
-                    weaknesses of your position.
+            <div>
+                <p class="section-text">
+                    Corporate Law Academy’s Moot Court programme gives
+                    students practical exposure to advocacy through
+                    simulated legal proceedings.
                 </p>
-            </article>
 
-            <article class="card">
-                <h3>Written Submissions</h3>
-                <p>
-                    Translate research into clear, structured pleadings.
-                    Build a persuasive line of reasoning, support it
-                    with precise references and address the opposing
-                    party’s arguments.
+                <p class="section-text">
+                    Participants examine a dispute, develop a legal
+                    position and defend it in writing and orally.
+                    Preparation requires judgment: choosing which
+                    arguments to advance, anticipating objections
+                    and building a consistent case as a team.
                 </p>
-            </article>
+            </div>
+        </div>
+    </section>
 
-            <article class="card">
-                <h3>Oral Advocacy</h3>
-                <p>
-                    Present your case, respond to questions from the
-                    bench and adapt your submissions under time
-                    pressure. Communicate complex legal arguments
-                    with clarity and discipline.
+    <section class="section moot-method">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">The preparation</p>
+                <h2 class="section-title">Research. Write. Advocate.</h2>
+            </div>
+
+            <ol class="moot-method-grid">
+                <li>
+                    <span class="moot-method-number" aria-hidden="true">
+                        01
+                    </span>
+
+                    <h3>Legal research</h3>
+
+                    <p>
+                        Analyse the facts, identify the legal issues
+                        and assess the relevant authorities.
+                        Develop a case theory that accounts for
+                        the strengths and weaknesses of your position.
+                    </p>
+                </li>
+
+                <li>
+                    <span class="moot-method-number" aria-hidden="true">
+                        02
+                    </span>
+
+                    <h3>Written submissions</h3>
+
+                    <p>
+                        Turn research into clear, structured submissions.
+                        Support your reasoning with precise references
+                        and address the opposing party’s strongest arguments.
+                    </p>
+                </li>
+
+                <li>
+                    <span class="moot-method-number" aria-hidden="true">
+                        03
+                    </span>
+
+                    <h3>Oral advocacy</h3>
+
+                    <p>
+                        Present your case, respond to questions from
+                        the bench and adapt under time pressure.
+                        Explain complex legal arguments with clarity
+                        and discipline.
+                    </p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" id="moot-competitions">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Competitions</p>
+                <h2 class="section-title">The programme in practice.</h2>
+            </div>
+
+            {% if competitions %}
+            <div class="moot-competition-list">
+                {% for competition in competitions %}
+                <article
+                    class="moot-competition{% if not competition.cover_image_url %} moot-competition--text{% endif %}">
+
+                    {% if competition.cover_image_url %}
+                    <a class="moot-competition-art" href="{{ url_for('competition_detail', slug=competition.slug) }}"
+                        aria-label="Explore {{ competition.title }}">
+                        <img src="{{ competition.cover_image_url }}" alt="{{ competition.title }}" loading="lazy"
+                            decoding="async">
+                    </a>
+                    {% endif %}
+
+                    <div class="moot-competition-content">
+                        {% if competition.date %}
+                        <p class="moot-competition-date">
+                            <time datetime="{{ competition.date }}">
+                                {{ competition.date }}
+                            </time>
+                        </p>
+                        {% endif %}
+
+                        <h3>
+                            <a href="{{ url_for('competition_detail', slug=competition.slug) }}">
+                                {{ competition.title }}
+                            </a>
+                        </h3>
+
+                        {% if competition.description %}
+                        <p class="section-text">
+                            {{ competition.description }}
+                        </p>
+                        {% endif %}
+
+                        <a class="card-link" href="{{ url_for('competition_detail', slug=competition.slug) }}">
+                            View competition
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+
+            {% else %}
+            <p class="section-text">
+                Competition details will appear here once published.
+                Contact the team to learn more about the programme.
+            </p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="section moot-participation" id="moot-participation">
+        <div class="container split-layout">
+            <div>
+                <p class="section-label">Participation</p>
+
+                <h2 class="section-title">
+                    Prepare your next argument.
+                </h2>
+            </div>
+
+            <div>
+                <p class="section-text">
+                    Interested in taking part? Contact the Corporate
+                    Law Academy team to ask about available opportunities,
+                    participation requirements and preparation.
                 </p>
-            </article>
+
+                <div class="button-row">
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary">
+                        Contact the team
+                    </a>
+                </div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="section">
-    <div class="container split-layout">
-        <div>
-            <p class="section-label">Skills & Development</p>
-
-            <h2 class="section-title">
-                Judgment beyond the classroom.
-            </h2>
-        </div>
-
-        <div>
-            <p class="section-text">
-                Mooting requires more than identifying the applicable
-                law. It involves deciding which arguments to advance,
-                which points to concede and how to respond when a
-                position is challenged.
-            </p>
-
-            <p class="section-text">
-                Preparing a case also develops teamwork: coordinating
-                research, reviewing submissions and building a
-                consistent position together. These skills extend
-                beyond advocacy to legal writing, negotiation and
-                professional communication.
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="section">
-    <div class="container split-layout">
-        <div>
-            <p class="section-label">Participation</p>
-
-            <h2 class="section-title">
-                Get involved in Moot Court.
-            </h2>
-        </div>
-
-        <div>
-            <p class="section-text">
-                Interested in taking part? Contact the Corporate Law
-                Academy team to learn about available opportunities,
-                participation requirements and preparation.
-            </p>
-
-            <a href="{{ url_for('contact') }}" class="btn btn-primary">
-                Contact the Team
-            </a>
-        </div>
-    </div>
-</section>
+</div>
 
 {% endblock %}

@@ -1742,9 +1742,55 @@ def moot_court():
 
 @app.route("/our-work/podcast")
 def podcast():
-    response = supabase.table("podcast_episodes").select("*").eq("status", "published").order("date", desc=True).execute()
-    episodes = response.data or []
-    return render_template("our_work/podcast.html", episodes=episodes)
+    per_page = 6
+    page = max(1, request.args.get("page", default=1, type=int))
+
+    latest_response = (
+        supabase
+        .table("podcast_episodes")
+        .select("*", count="exact")
+        .eq("status", "published")
+        .order("date", desc=True)
+        .order("slug")
+        .limit(1)
+        .execute()
+    )
+
+    latest = latest_response.data[0] if latest_response.data else None
+
+    # The featured episode is excluded from the paginated archive.
+    total = max(0, (latest_response.count or 0) - 1)
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    page = min(page, total_pages)
+    start = (page - 1) * per_page
+
+    episodes = []
+
+    if latest and total:
+        response = (
+            supabase
+            .table("podcast_episodes")
+            .select("*")
+            .eq("status", "published")
+            .neq("id", latest["id"])
+            .order("date", desc=True)
+            .order("slug")
+            .range(start, start + per_page - 1)
+            .execute()
+        )
+
+        episodes = response.data or []
+
+    return render_template(
+        "our_work/podcast.html",
+        latest=latest,
+        episodes=episodes,
+        page=page,
+        total_pages=total_pages,
+        total=total,
+        first_item=start + 1 if total else 0,
+        last_item=min(start + per_page, total),
+    )
 
 @app.route("/our-work/moot-court/<slug>")
 def competition_detail(slug):
@@ -1757,82 +1803,64 @@ def episode_detail(slug):
     response = supabase.table("podcast_episodes").select("*").eq("slug", slug).eq("status", "published").single().execute()
     episode = response.data
     return render_template("our_work/episode_detail.html", episode=episode)
+
 @app.route("/our-work/journal")
-
 def journal():
-
-    current_response = (
-
+    response = (
         supabase
-
         .table("journal_editions")
-
         .select("*")
-
         .eq("status", "published")
-
-        .eq("is_current", True)
-
-        .limit(1)
-
+        .order("publication_date", desc=True)
+        .order("slug")
         .execute()
-
     )
 
-    current_edition = current_response.data[0] if current_response.data else None
+    published_editions = response.data or []
+
+    # Use the designated current edition, otherwise the latest published one.
+    current_edition = next(
+        (
+            edition
+            for edition in published_editions
+            if edition.get("is_current")
+        ),
+        published_editions[0] if published_editions else None,
+    )
 
     selected_pieces = []
 
     if current_edition:
-
         pieces_response = (
-
             supabase
-
             .table("journal_articles")
-
             .select("display_order, is_featured, article:articles(*)")
-
             .eq("journal_edition_id", current_edition["id"])
-
             .eq("is_featured", True)
-
             .order("display_order")
-
             .execute()
-
         )
 
-        selected_pieces = pieces_response.data or []
+        selected_pieces = [
+            item
+            for item in pieces_response.data or []
+            if item.get("article")
+            and item["article"].get("status") == "published"
+            and item["article"].get("slug")
+        ]
 
-    archive_response = (
-
-        supabase
-
-        .table("journal_editions")
-
-        .select("*")
-
-        .eq("status", "published")
-
-        .order("publication_date", desc=True)
-
-        .execute()
-
-    )
-
-    editions = archive_response.data or []
+    editions = [
+        edition
+        for edition in published_editions
+        if current_edition
+        and edition["id"] != current_edition["id"]
+    ]
 
     return render_template(
-
         "our_work/journal.html",
-
         current_edition=current_edition,
-
         selected_pieces=selected_pieces,
-
-        editions=editions
-
+        editions=editions,
     )
 
 @app.route("/journal/<slug>")
@@ -1989,18 +2017,46 @@ def people():
 
 @app.route("/alumni")
 def alumni():
+    per_page = 18
+    page = max(1, request.args.get("page", default=1, type=int))
+
+    count_response = (
+        supabase
+        .table("people")
+        .select("slug", count="exact")
+        .eq("division", "alumni")
+        .range(0, 0)
+        .execute()
+    )
+
+    total = count_response.count or 0
+    total_pages = max(1, (total + per_page - 1) // per_page)
+    page = min(page, total_pages)
+    start = (page - 1) * per_page
+
     response = (
         supabase
         .table("people")
         .select("*")
         .eq("division", "alumni")
         .order("name")
+        .order("slug")
+        .range(start, start + per_page - 1)
         .execute()
     )
 
     return render_template(
         "people/alumni.html",
-        alumni=response.data or []
+        alumni=response.data or [],
+        page=page,
+        total_pages=total_pages,
+        total=total,
+        first_item=start + 1 if total else 0,
+        last_item=min(start + per_page, total),
+        page_numbers=range(
+            max(1, page - 2),
+            min(total_pages, page + 2) + 1,
+        ),
     )
 
 @app.route("/people/<slug>")
